@@ -1,0 +1,21 @@
+use hasna;
+create table Employees (Employee_ID int primary key, Employee_Name  varchar(50)not null, Age int,Gender varchar(10),Department varchar(30),Salary Decimal(10,2),Joining_Date date,Email varchar(100)unique);
+desc Employees;
+insert into Employee values(101,"Shemil",25,"Male","IT",35000.00,"2024-01-15","Shemil@gmail.com"),(101,"Shibila",24,"Female","HR",28000.00,"2024-03-10","Shibila@gmail.com"),(103,"",26,"Male","Finance",42000.00,"2023-06-20","Shemil@gmail.com");
+select *from Employees;
+drop table Employees;
+create table Employees (Employee_ID int primary key, Employee_Name  varchar(50)not null, Age int,Gender varchar(10),Department varchar(30) default "Data_Analytics",Salary Decimal(10,2),Joining_Date date,Email varchar(100)unique);
+insert into Employees (Employee_ID,Employee_Name,Age,Gender,Salary,Joining_Date,Email) values (101,"Shemil",25,"Male",35000.00,"2024-01-15","Shemil@gmail.com"),(102,"Shibila",24,"Female",28000.00,"2024-03-10","Shibila@gmail.com"),(103,"Fuaad",26,"Male",42000.00,"2023-06-20","Fuaad@gmail.com"),(104,"Ziya",23,"Female",50000.00,"2022-11-05","Ziya@gmail.com"),(105,"Anchana",25,"Female",32000.00,"2023-08-12","Anchana@gmail.com"),(106,"Hajira",25,"Female",38000.00,"2024-02-25","Hajira@gmail.com");
+Select *from Employees;
+alter table Employees add column city varchar(30);
+alter table Employees add column state  varchar(20),add column country Varchar(20);
+desc Employees;
+rename table Employees to Employeees;
+alter table Employees modify column city varchar(100);
+alter table Employeees rename column Employee_Name to Full_Name;
+alter table Employeees drop column state;
+desc Employeees;
+Select *from Employeees;
+update Employeees set City="Kozhikode", country="India" where Employee_ID=102;
+delete from Employeees where Employee_ID=101;
+
